@@ -115,6 +115,26 @@ else
     fi
 fi
 
+# ─── 5. Dotfiles links ──────────────────────────────────────────────────────
+
+# A regular file where a link belongs hides the repo's version, and makes stow
+# refuse the whole package, so nothing new gets linked either.
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PACKAGES=(common)
+is_macos && PACKAGES+=(mac)
+for package in "${PACKAGES[@]}"; do
+    if ! command -v stow &>/dev/null; then
+        record_fail "stow not found on PATH, so dotfiles links can't be checked"
+        break
+    elif ! STOW_OUT=$(stow -n -v -d "$DOTFILES_DIR" -t "$HOME" "$package" 2>&1); then
+        record_fail "dotfiles: stow can't link $package: $(grep '^  \*' <<<"$STOW_OUT")"
+    elif grep -q '^LINK' <<<"$STOW_OUT"; then
+        record_warn "dotfiles: $package has files that aren't linked yet; run: stow -d $DOTFILES_DIR -t ~ $package"
+    else
+        record_ok "dotfiles: $package is fully linked"
+    fi
+done
+
 # ─── Summary ────────────────────────────────────────────────────────────────
 
 echo ""

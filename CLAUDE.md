@@ -10,6 +10,7 @@ This repo uses [GNU Stow](https://www.gnu.org/software/stow/) to symlink dotfile
 - `scripts/` — Standalone scripts (Dock layout via `dockutil`, macOS system defaults)
 - `tests/` — `python3 tests/terminal_marks_test.py` covers the Terminal.app marks module; run it after changing `896_terminal_marks.sh` or the p10k prompt layout
 - `tests/` — also `python3 tests/obsidian_defaults_test.py`, for `bin/obsidian-defaults.sh` and `895_obsidian.sh`
+- `tests/` — also `python3 tests/zsh_modules_test.py`, for the p10k updater and completion setup
 - `Brewfile` — Declarative Homebrew package list (macOS): formulae, casks, and Mac App Store apps; installed via `brew bundle`
 
 ## Commands

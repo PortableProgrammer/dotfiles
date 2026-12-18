@@ -66,10 +66,11 @@ dotfiles/
 │   ├── .ssh/
 │   │   └── config                   # SSH config (1Password agent)
 │   └── .zshrc.d/
+│       ├── 020_completions.sh       # Completion folders Oh My Zsh should load
 │       ├── 895_obsidian.sh          # Applies Obsidian defaults when the vault list changes
 │       ├── 896_terminal_marks.sh    # Terminal.app marks under p10k; ^X^Y copies last command + output
 │       ├── 897_brew_drift.sh        # Warns when brew install/uninstall diverges from Brewfile
-│       ├── 898_mac_env.sh           # 1Password SSH agent
+│       ├── 898_mac_env.sh           # 1Password SSH agent, sops key path, tsh completion
 │       └── 899_mac_aliases.sh       # macOS-specific aliases
 ├── resources/
 │   ├── obsidian/                    # Settings and theme every Obsidian vault should have
@@ -114,7 +115,7 @@ Shell configuration is split into numbered modules that load in sorted order. Us
 
 | Range | Purpose | Examples |
 | ------- | --------- | ---------- |
-| `0xx` | Early initialization | Screen auto-attach, system info display |
+| `0xx` | Early initialization | Screen auto-attach, system info display, completion folders |
 | `1xx` | Framework & aliases | Oh-My-Zsh setup, shell aliases |
 | `2xx` | Bindings & completion | Key bindings, tab completion |
 | `8xx` | Platform-specific | Obsidian defaults, Terminal.app marks, Brewfile drift warning, macOS environment, macOS aliases |
@@ -127,8 +128,8 @@ To add a new module, create a `.sh` file in the appropriate `common/.zshrc.d/` o
 | Alias | Platform | Description |
 | ------- | ---------- | ------------- |
 | `la` | All | Detailed file listing |
-| `update` | Linux | Full apt update/upgrade/autoremove/clean |
-| `update` | macOS | Software Update + Homebrew update |
+| `update` | Linux | Full apt update/upgrade/autoremove/clean, then Powerlevel10k and Oh My Zsh |
+| `update` | macOS | Software Update, `brewup`, then Powerlevel10k and Oh My Zsh |
 | `brewup` | macOS | Homebrew + App Store update/upgrade/autoremove/cleanup, then a drift report and a dotfiles push check |
 | `brewup-deep` | macOS | Force auto-updating casks onto the cask's version (`--greedy`) |
 | `treesize` | All | Interactive disk usage (ncdu) |
@@ -254,7 +255,7 @@ This rides `brewup` rather than taking a second shell-start slot. The staleness 
 
 | Category | Packages |
 | ---------- | ---------- |
-| Shell & dotfiles | fastfetch, fd, git, nano, ncdu, stow, zsh |
+| Shell & dotfiles | fastfetch, fd, fzf, git, nano, ncdu, stow, zsh |
 | Homelab / infra | ansible, ansible-lint, fluxcd/tap/flux, helm, k9s, kubernetes-cli, powershell, pre-commit, sops, teleport |
 | Development | gh, shellcheck, swiftlint |
 | Utilities | dockutil, gnupg, httpie, jq, libsmi, mas, mole, nmap, socat, watch, yq |
@@ -315,4 +316,5 @@ The installer handles all dependencies automatically. If you prefer manual setup
 - `zsh` — Z shell
 - `git` — For cloning Oh-My-Zsh and Powerlevel10k
 - `fd` / `fd-find` — Used by `.zshrc` to discover `.zshrc.d/` modules
+- `fzf` — Folder picker for Tab after `cd`
 - `fastfetch` — System info display on login

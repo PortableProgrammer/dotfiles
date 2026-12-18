@@ -164,9 +164,9 @@ brew() {
 # Extensions, and a disabled one is silent — so the guard was built and the
 # agent was not.
 #
-# Prints during zsh init, which is safe only because the p10k instant-prompt
-# preamble is NOT in .zshrc (verified 2026-08-04). If that ever changes, move
-# this to a precmd hook or instant prompt will flag it as console output.
+# Prints during zsh init, after p10k's instant prompt is already up. p10k shows
+# the line once startup finishes; POWERLEVEL9K_INSTANT_PROMPT=quiet in .p10k.zsh
+# is what stops it adding a long warning about console output.
 #
 # Silence with BREW_DRIFT_WARN=0; retune with BREW_DRIFT_MAX_DAYS=<n>.
 

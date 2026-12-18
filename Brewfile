@@ -12,6 +12,7 @@ tap "fluxcd/tap"
 # Shell & dotfiles
 brew "fastfetch"
 brew "fd"
+brew "fzf"  # zsh-interactive-cd needs it for Tab after `cd`
 brew "git"
 brew "nano"
 brew "ncdu"

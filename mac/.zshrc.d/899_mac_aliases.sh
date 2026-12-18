@@ -50,7 +50,7 @@ _brewup_drift() {
     echo -e "\nBrewfile Drift:"
     "$_script" || true   # exit 1 means "drift found", not "brewup failed"
 
-    # Stamp that the CHECK ran, which is the only question 898 asks. Whether it
+    # Stamp that the CHECK ran, which is the only question 897 asks. Whether it
     # found anything is separate — a clean report is still a report.
     [[ -n "${BREW_DRIFT_CACHE:-}" ]] || return 0
     mkdir -p "$BREW_DRIFT_CACHE" 2>/dev/null && touch "$BREW_DRIFT_STAMP" 2>/dev/null
@@ -116,7 +116,7 @@ alias brewup-deep='echo -e "Greedy Cask Upgrade:" && brew upgrade --cask --no-as
 # OMZ runs LAST: `omz update` ends by `exec`-ing a fresh shell when it actually
 # pulls a new version (lib/cli.zsh), which replaces this process — anything after
 # it in the chain is skipped. Putting it last means brewup always completes first.
-alias update='echo -e "macOS Software Update:" && softwareupdate -i -a; brewup; echo -e "\nOMZ Update:" && omz update'
+alias update='echo -e "macOS Software Update:" && softwareupdate -i -a; brewup; _update_p10k; echo -e "\nOMZ Update:" && omz update'
 
 # Can't ever remember ncdu, so alias it up a bit
 alias treesize='ncdu --color dark -x'
@@ -126,9 +126,6 @@ alias extip="dig +short myip.opendns.com @resolver1.opendns.com"
 alias localip="ipconfig getifaddr en0"
 alias ip="localip"
 alias ips="ifconfig -a | grep -o 'inet6\? \(addr:\)\?\s\?\(\(\([0-9]\+\.\)\{3\}[0-9]\+\)\|[a-fA-F0-9:]\+\)' | awk '{ sub(/inet6? (addr:)? ?/, \"\"); print }'"
-
-# Show active network interfaces
-alias ifactive="ifconfig | pcregrep -M -o '^[^\t:]+:([^\n]|\n\t)*status: active'"
 
 # Recursively delete `.DS_Store` files
 alias dscleanup="find . -type f -name '*.DS_Store' -ls -delete"
