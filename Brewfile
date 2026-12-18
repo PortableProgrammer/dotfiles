@@ -86,7 +86,6 @@ cask "appcleaner"
 # line the cask ships today won't run on 27.
 cask "logi-options+"
 cask "monitorcontrol"
-cask "qlmarkdown"
 cask "the-unarchiver"
 
 # ─── Mac App Store ────────────────────────────────────────────────────────────
