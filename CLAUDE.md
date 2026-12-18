@@ -8,6 +8,7 @@ This repo uses [GNU Stow](https://www.gnu.org/software/stow/) to symlink dotfile
 - `mac/` — Stow package for macOS only (overlays on top of common)
 - `resources/` — Non-stowed assets (fonts, Terminal.app theme, iStat Menus settings backup)
 - `scripts/` — Standalone scripts (Dock layout via `dockutil`, macOS system defaults)
+- `tests/` — `python3 tests/terminal_marks_test.py` covers the Terminal.app marks module; run it after changing `896_terminal_marks.sh` or the p10k prompt layout
 - `Brewfile` — Declarative Homebrew package list (macOS): formulae, casks, and Mac App Store apps; installed via `brew bundle`
 
 ## Commands

@@ -63,6 +63,7 @@ dotfiles/
 │   ├── .ssh/
 │   │   └── config                   # SSH config (1Password agent)
 │   └── .zshrc.d/
+│       ├── 896_terminal_marks.sh    # Terminal.app marks under p10k; ^X^Y copies last command + output
 │       ├── 897_brew_drift.sh        # Warns when brew install/uninstall diverges from Brewfile
 │       ├── 898_mac_env.sh           # 1Password SSH agent
 │       └── 899_mac_aliases.sh       # macOS-specific aliases
@@ -76,6 +77,8 @@ dotfiles/
 ├── bin/
 │   ├── brew-drift.sh                # Read-only Brewfile drift report (both directions)
 │   └── verify-workstation.sh        # Post-bootstrap sanity check (FIRST-RUN §12)
+├── tests/
+│   └── terminal_marks_test.py       # Runs zsh + p10k against a model of Terminal's marks
 ├── Brewfile                         # Homebrew formulae, casks, and App Store apps (macOS)
 └── install.sh                       # Full bootstrap entry point
 ```
@@ -107,7 +110,7 @@ Shell configuration is split into numbered modules that load in sorted order. Us
 | `0xx` | Early initialization | Screen auto-attach, system info display |
 | `1xx` | Framework & aliases | Oh-My-Zsh setup, shell aliases |
 | `2xx` | Bindings & completion | Key bindings, tab completion |
-| `8xx` | Platform-specific | Brewfile drift warning, macOS environment, macOS aliases |
+| `8xx` | Platform-specific | Terminal.app marks, Brewfile drift warning, macOS environment, macOS aliases |
 | `9xx` | Final setup | Powerlevel10k prompt |
 
 To add a new module, create a `.sh` file in the appropriate `common/.zshrc.d/` or `mac/.zshrc.d/` directory with a number that places it in the right loading order.
@@ -125,6 +128,16 @@ To add a new module, create a `.sh` file in the appropriate `common/.zshrc.d/` o
 | `neofetch` | All | System info (fastfetch) |
 | `extip` | macOS | External IP address |
 | `localip` | macOS | Local IP address |
+
+### Copying the Last Command (Terminal.app)
+
+| Keys | What you get |
+| ------ | -------------- |
+| `^X^Y` | Copies the last command and its output, without any prompt |
+| `⇧⌘↑` (Edit > Navigate > Select to Previous Mark) | Selects the last command and its output, plus the first row of the current prompt |
+| `⇧⌘A` (Edit > Select Between Marks) | Selects the output only |
+
+The two native selections rely on Terminal's marks, which Powerlevel10k's transient prompt would otherwise erase; [896_terminal_marks.sh](mac/.zshrc.d/896_terminal_marks.sh) explains why and keeps them. Run `python3 tests/terminal_marks_test.py` after changing that file or the prompt.
 
 ## Platform Notes
 
