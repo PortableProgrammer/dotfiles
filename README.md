@@ -60,6 +60,9 @@ dotfiles/
 │   │   ├── settings.json            # Statusline configuration
 │   │   └── statusline-command.sh    # Custom statusline script
 │   ├── .gitconfig                   # Git identity, signing, and pull config
+│   ├── .config/
+│   │   └── git/
+│   │       └── ignore               # Global gitignore (.obsidian, Claude Code local settings)
 │   ├── .ssh/
 │   │   └── config                   # SSH config (1Password agent)
 │   └── .zshrc.d/

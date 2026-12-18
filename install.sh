@@ -152,15 +152,20 @@ ok "Phase 1 complete"
 
 info "Phase 2: Stow dotfiles"
 
-# Pre-stow safety: if a previous OMZ install (or anything else) left a
-# regular .zshrc at $HOME, back it up so stow can take over cleanly.
+# Pre-stow safety: if something else left a regular file where stow wants a
+# symlink, back it up so stow can take over cleanly. Known cases: a previous
+# OMZ install writes .zshrc, and Claude Code writes the global gitignore.
 # This is idempotent — re-runs after a successful stow see the symlink
-# and don't disturb it.
-ZSHRC="$HOME/.zshrc"
-if [[ -e "$ZSHRC" && ! -L "$ZSHRC" ]]; then
-    warn "Found existing regular file at $ZSHRC (not a stow symlink). Backing up to ${ZSHRC}.bak before stow."
-    mv "$ZSHRC" "${ZSHRC}.bak"
-fi
+# and don't disturb it. (-ef: stow may have linked a parent directory instead.)
+backup_if_regular() {
+    local target="$HOME/$1" source="$DOTFILES_DIR/$2/$1"
+    if [[ -e "$target" && ! -L "$target" && ! "$target" -ef "$source" ]]; then
+        warn "Found existing regular file at $target (not a stow symlink). Backing up to ${target}.bak before stow."
+        mv "$target" "${target}.bak"
+    fi
+}
+backup_if_regular .zshrc common
+if is_macos; then backup_if_regular .config/git/ignore mac; fi
 
 stow -d "$DOTFILES_DIR" -t "$HOME" common
 ok "Stowed 'common' package"

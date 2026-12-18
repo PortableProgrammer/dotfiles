@@ -1,0 +1,9 @@
+# Global gitignore (git reads this path by default; no core.excludesFile needed).
+
+# Claude Code adds this line itself when it's missing
+**/.claude/settings.local.json
+
+# Obsidian creates this in any folder opened as a vault. Repos that track vault
+# settings on purpose (homelab, claude-ops) aren't affected: ignore rules don't
+# apply to files already tracked. A new one needs `git add -f`.
+.obsidian
