@@ -274,6 +274,10 @@ if is_macos; then
     cp "$DOTFILES_DIR"/resources/fonts/*.ttf "$HOME/Library/Fonts/" 2>/dev/null || true
     ok "Fonts installed"
 
+    # Obsidian vault defaults. A no-op until Obsidian knows about a vault; after
+    # that, 895_obsidian.sh picks up new ones.
+    "$DOTFILES_DIR/bin/obsidian-defaults.sh" || warn "Obsidian vault defaults not fully applied"
+
     # Configure Smyck terminal profile.
     #
     # Three problems the previous `open + defaults write` approach hit:

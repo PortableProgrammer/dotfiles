@@ -66,11 +66,13 @@ dotfiles/
 │   ├── .ssh/
 │   │   └── config                   # SSH config (1Password agent)
 │   └── .zshrc.d/
+│       ├── 895_obsidian.sh          # Applies Obsidian defaults when the vault list changes
 │       ├── 896_terminal_marks.sh    # Terminal.app marks under p10k; ^X^Y copies last command + output
 │       ├── 897_brew_drift.sh        # Warns when brew install/uninstall diverges from Brewfile
 │       ├── 898_mac_env.sh           # 1Password SSH agent
 │       └── 899_mac_aliases.sh       # macOS-specific aliases
 ├── resources/
+│   ├── obsidian/                    # Settings and theme every Obsidian vault should have
 │   ├── fonts/                       # MesloLGS Nerd Font (4 variants)
 │   ├── iStat Menus Settings *.ismp7 # iStat Menus settings backup (manual import)
 │   └── Smyck.terminal               # Terminal.app color theme
@@ -78,9 +80,11 @@ dotfiles/
 │   ├── dock.sh                      # Dock layout configuration (via dockutil)
 │   └── macos-defaults.sh            # macOS system defaults (~300 settings)
 ├── bin/
+│   ├── obsidian-defaults.sh         # Merges resources/obsidian into each vault (--dry-run to preview)
 │   ├── brew-drift.sh                # Read-only Brewfile drift report (both directions)
 │   └── verify-workstation.sh        # Post-bootstrap sanity check (FIRST-RUN §12)
 ├── tests/
+│   ├── obsidian_defaults_test.py    # Runs obsidian-defaults.sh against throwaway vaults
 │   └── terminal_marks_test.py       # Runs zsh + p10k against a model of Terminal's marks
 ├── Brewfile                         # Homebrew formulae, casks, and App Store apps (macOS)
 └── install.sh                       # Full bootstrap entry point
@@ -113,7 +117,7 @@ Shell configuration is split into numbered modules that load in sorted order. Us
 | `0xx` | Early initialization | Screen auto-attach, system info display |
 | `1xx` | Framework & aliases | Oh-My-Zsh setup, shell aliases |
 | `2xx` | Bindings & completion | Key bindings, tab completion |
-| `8xx` | Platform-specific | Terminal.app marks, Brewfile drift warning, macOS environment, macOS aliases |
+| `8xx` | Platform-specific | Obsidian defaults, Terminal.app marks, Brewfile drift warning, macOS environment, macOS aliases |
 | `9xx` | Final setup | Powerlevel10k prompt |
 
 To add a new module, create a `.sh` file in the appropriate `common/.zshrc.d/` or `mac/.zshrc.d/` directory with a number that places it in the right loading order.
@@ -141,6 +145,12 @@ To add a new module, create a `.sh` file in the appropriate `common/.zshrc.d/` o
 | `⇧⌘A` (Edit > Select Between Marks) | Selects the output only |
 
 The two native selections rely on Terminal's marks, which Powerlevel10k's transient prompt would otherwise erase; [896_terminal_marks.sh](mac/.zshrc.d/896_terminal_marks.sh) explains why and keeps them. Run `python3 tests/terminal_marks_test.py` after changing that file or the prompt.
+
+### Obsidian Vault Defaults
+
+Obsidian keeps all settings per vault. [`bin/obsidian-defaults.sh`](bin/obsidian-defaults.sh) gives every vault on this Mac the ones in [`resources/obsidian/`](resources/obsidian/), without overriding anything you've set in a vault. It runs by itself when you open a terminal after adding a vault or editing the defaults.
+
+Link format and attachment folder are left out on purpose: `homelab` uses Markdown links because GitHub renders it, and `claude-ops` uses wikilinks because agents read it from disk.
 
 ## Platform Notes
 
