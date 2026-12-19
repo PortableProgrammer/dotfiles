@@ -82,9 +82,11 @@ dotfiles/
 │   └── macos-defaults.sh            # macOS system defaults (~300 settings)
 ├── bin/
 │   ├── obsidian-defaults.sh         # Merges resources/obsidian into each vault (--dry-run to preview)
+│   ├── rdp.sh                       # Windows App with our settings: rdp <host>, rdp --sync
 │   ├── brew-drift.sh                # Read-only Brewfile drift report (both directions)
 │   └── verify-workstation.sh        # Post-bootstrap sanity check (FIRST-RUN §12)
 ├── tests/
+│   ├── rdp_test.py                  # Runs rdp.sh against a fake Windows App
 │   ├── obsidian_defaults_test.py    # Runs obsidian-defaults.sh against throwaway vaults
 │   └── terminal_marks_test.py       # Runs zsh + p10k against a model of Terminal's marks
 ├── Brewfile                         # Homebrew formulae, casks, and App Store apps (macOS)
@@ -133,6 +135,7 @@ To add a new module, create a `.sh` file in the appropriate `common/.zshrc.d/` o
 | `brewup` | macOS | Homebrew + App Store update/upgrade/autoremove/cleanup, then a drift report and a dotfiles push check |
 | `brewup-deep` | macOS | Force auto-updating casks onto the cask's version (`--greedy`) |
 | `treesize` | All | Interactive disk usage (ncdu) |
+| `rdp` | macOS | `rdp <host>` opens a Windows host; `rdp --sync` sets up a saved connection for each one |
 | `neofetch` | All | System info (fastfetch) |
 | `extip` | macOS | External IP address |
 | `localip` | macOS | Local IP address |
@@ -152,6 +155,15 @@ The two native selections rely on Terminal's marks, which Powerlevel10k's transi
 Obsidian keeps all settings per vault. [`bin/obsidian-defaults.sh`](bin/obsidian-defaults.sh) gives every vault on this Mac the ones in [`resources/obsidian/`](resources/obsidian/), without overriding anything you've set in a vault. It runs by itself when you open a terminal after adding a vault or editing the defaults.
 
 Link format and attachment folder are left out on purpose: `homelab` uses Markdown links because GitHub renders it, and `claude-ops` uses wikilinks because agents read it from disk.
+
+### Windows App (RDP)
+
+Windows App can't change its defaults for new connections, so [`bin/rdp.sh`](bin/rdp.sh) applies ours: windowed, Retina, scaled to fit, and no printers or smart cards.
+
+- `rdp <host>` takes a short name, a full name or an IP address.
+- `rdp --sync` creates or updates a saved connection for every Windows host, and resets those settings on the ones you already have. Restart Windows App afterward to see them.
+
+The host list and admin account are read from the private homelab checkout, because this repo is public. No password is stored.
 
 ## Platform Notes
 
@@ -266,7 +278,7 @@ This rides `brewup` rather than taking a second shell-start slot. The staleness 
 | ---------- | ------------- |
 | Browsers | google-chrome |
 | Communication | slack |
-| Development | claude, coteditor, docker-desktop, royal-tsx, visual-studio-code@insiders, wireshark-app |
+| Development | claude, coteditor, docker-desktop, royal-tsx, visual-studio-code@insiders, windows-app, wireshark-app |
 | Productivity | microsoft-office, transmit |
 | Security | 1password, 1password-cli |
 | System monitoring | istat-menus |
@@ -307,6 +319,7 @@ After `install.sh` completes, the following require manual configuration:
 4. **Open Google Chrome Profile shortcut** — Open Shortcuts.app, import the [Open Google Chrome Profile](https://www.icloud.com/shortcuts/6ea0740784744ecb8f11cebe8580e38a) shortcut, then right-click it > Add to Dock. After the app appears in `~/Applications/`, re-run `./scripts/dock.sh` to place it in the correct Dock position.
 5. **macOS defaults** — If you skipped the prompt during install, run `./scripts/macos-defaults.sh` manually and reboot
 6. **Dock layout** — If you skipped the prompt during install, run `./scripts/dock.sh` manually after all apps are installed
+7. **RDP connections** — Once the homelab repo is cloned and Windows App has been opened once, run `rdp --sync`
 
 ## Prerequisites
 

@@ -62,8 +62,9 @@ cask "slack"
 cask "claude"
 cask "coteditor"
 cask "docker-desktop"
-cask "royal-tsx"
+cask "royal-tsx"  # kept while windows-app proves itself; then drop it
 cask "visual-studio-code@insiders"
+cask "windows-app"  # break-glass RDP; `rdp --sync` sets it up
 cask "wireshark-app"
 
 # Productivity

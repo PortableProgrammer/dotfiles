@@ -121,6 +121,9 @@ alias update='echo -e "macOS Software Update:" && softwareupdate -i -a; brewup; 
 # Can't ever remember ncdu, so alias it up a bit
 alias treesize='ncdu --color dark -x'
 
+# Windows App with sane defaults: `rdp <host>`, or `rdp --sync` for saved connections
+alias rdp="${${(%):-%x}:A:h:h:h}/bin/rdp.sh"
+
 # IP addresses
 alias extip="dig +short myip.opendns.com @resolver1.opendns.com"
 alias localip="ipconfig getifaddr en0"
